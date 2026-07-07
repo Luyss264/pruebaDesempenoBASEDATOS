@@ -1,0 +1,21 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: jose_acevedo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: db_jose_acevedo_puerta_de_oro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5433:5432"
+    volumes:
+
+      - ./sql:/docker-entrypoint-initdb.d
+
+      - ecomarket_data:/var/lib/postgresql/data
+
+
+volumes:
+  ecomarket_data:
